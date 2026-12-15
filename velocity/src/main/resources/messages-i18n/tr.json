@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "okunamadı: diskteki değil, önceki ayarlar kullanılıyor. Konsola bak ve /antivpn reload çalıştır",
   "cmd.diagAllOk": "Her şey çalışıyor. Yapılacak bir şey yok.",
   "log.link.notLinked": "Jarvis henüz bağlanmadı, bu yüzden sizi KORUMUYOR.",
+  "log.link.provisional": "Jarvis şu an bu sunucuyu geçici bir lisansla koruyor. Korumayı sürdürmek için sunucuyu hesabınıza bağlayın.",
   "log.link.open": "Bağlamak için bu bağlantıyı açıp giriş yapın ya da hesap oluşturun (anahtar gerekmez):",
   "log.link.manual": "(elle alternatif:  /antivpn key <lisans> )",
   "log.link.proxy": "Bu sunucu bir proxy'nin arkasında. Önerilen kurulum, Jarvis'in proxy üzerinde (Velocity veya BungeeCord) olması ve orada bağlanmasıdır; zaten böyleyse bu sunucuda yapılacak bir şey yok.",

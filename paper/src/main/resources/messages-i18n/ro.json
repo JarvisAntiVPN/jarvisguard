@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "nu a putut fi citit: se folosesc setările anterioare, nu cele de pe disc. Verifică consola și rulează /antivpn reload",
   "cmd.diagAllOk": "Totul funcționează. Nu e nimic de făcut.",
   "log.link.notLinked": "Jarvis nu este încă asociat, deci NU te protejează.",
+  "log.link.provisional": "Deocamdată Jarvis protejează acest server cu o licență temporară. Asociază-l contului tău ca să păstrezi protecția.",
   "log.link.open": "Deschide acest link și autentifică-te, sau creează-ți un cont, pentru a-l asocia (fără cheie):",
   "log.link.manual": "(alternativă manuală:  /antivpn key <licență> )",
   "log.link.proxy": "Acest server este în spatele unui proxy. Configurarea recomandată este Jarvis pe proxy (Velocity sau BungeeCord), asociat acolo; dacă așa este deja, pe acest server nu e nimic de făcut.",

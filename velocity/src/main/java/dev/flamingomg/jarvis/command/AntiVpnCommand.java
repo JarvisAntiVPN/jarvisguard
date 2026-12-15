@@ -206,6 +206,7 @@ public final class AntiVpnCommand implements SimpleCommand {
                 banCache.size(),
                 config.motivoCargaFallida(),
                 vinculacion.get(),
+                config.claveProvisional(),
                 client.causaDegradado());
 
         src.sendMessage(pre().append(Component.text(m("cmd.doctorTitle"), NamedTextColor.AQUA)));

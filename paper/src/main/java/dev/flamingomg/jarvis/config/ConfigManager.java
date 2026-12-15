@@ -74,6 +74,46 @@ public final class ConfigManager {
         try { Files.deleteIfExists(dataDirectory.resolve(SECRET_CACHE_FILE)); } catch (Exception ignore) {}
     }
 
+    private static final String PROVISIONAL_FILE = ".provisional-key";
+
+    private volatile String provisionalApuntada;
+
+    private String leerProvisional() {
+        String p = provisionalApuntada;
+        if (p != null) return p;
+        String v = "";
+        try {
+            Path f = dataDirectory.resolve(PROVISIONAL_FILE);
+            if (Files.exists(f)) v = Files.readString(f, java.nio.charset.StandardCharsets.UTF_8).trim();
+        } catch (Exception ignore) {}
+        provisionalApuntada = v;
+        return v;
+    }
+
+    public boolean claveProvisional() {
+        String k = getString("backend.license-key", "");
+        String p = leerProvisional();
+        return k != null && !k.isBlank() && !p.isEmpty() && p.equalsIgnoreCase(k.trim());
+    }
+
+    public boolean apuntarClaveProvisional(String key) {
+        if (key == null || !CLAVE_32_HEX.matcher(key).matches()) return false;
+        try {
+            Files.createDirectories(dataDirectory);
+            Files.writeString(dataDirectory.resolve(PROVISIONAL_FILE), key + System.lineSeparator(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            provisionalApuntada = key;
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void olvidarClaveProvisional() {
+        try { Files.deleteIfExists(dataDirectory.resolve(PROVISIONAL_FILE)); } catch (Exception ignore) {}
+        provisionalApuntada = "";
+    }
+
     private boolean warnedLegacyKeys = false;
     private void warnLegacyKeysOnce() {
         if (warnedLegacyKeys) return;

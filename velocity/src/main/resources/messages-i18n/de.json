@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "konnte nicht gelesen werden: es gelten die vorherigen Einstellungen, nicht die auf der Festplatte. Prüfe die Konsole und führe /antivpn reload aus",
   "cmd.diagAllOk": "Alles funktioniert. Nichts zu tun.",
   "log.link.notLinked": "Jarvis ist noch nicht verknüpft und schützt dich daher NICHT.",
+  "log.link.provisional": "Jarvis schützt diesen Server vorerst mit einer temporären Lizenz. Verknüpfe ihn mit deinem Konto, damit der Schutz erhalten bleibt.",
   "log.link.open": "Öffne diesen Link und melde dich an oder erstelle dein Konto, um ihn zu verknüpfen (kein Schlüssel nötig):",
   "log.link.manual": "(manuelle Alternative:  /antivpn key <Lizenz> )",
   "log.link.proxy": "Dieser Server läuft hinter einem Proxy. Empfohlen ist, Jarvis auf dem Proxy (Velocity oder BungeeCord) zu installieren und dort zu verknüpfen; wenn du das schon so hast, ist auf diesem Server nichts zu tun.",

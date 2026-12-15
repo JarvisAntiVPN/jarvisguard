@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "nešel načíst: platí předchozí nastavení, ne to na disku. Zkontroluj konzoli a spusť /antivpn reload",
   "cmd.diagAllOk": "Vše funguje. Není co řešit.",
   "log.link.notLinked": "Jarvis zatím není propojen, takže vás NECHRÁNÍ.",
+  "log.link.provisional": "Jarvis zatím chrání tento server dočasnou licencí. Propojte ho se svým účtem, abyste o ochranu nepřišli.",
   "log.link.open": "Otevřete tento odkaz a přihlaste se nebo si vytvořte účet pro propojení (bez klíče):",
   "log.link.manual": "(ruční alternativa:  /antivpn key <licence> )",
   "log.link.proxy": "Tento server je za proxy. Doporučuje se mít Jarvis na proxy (Velocity nebo BungeeCord) a propojit ho tam; pokud už to tak je, na tomto serveru není co dělat.",

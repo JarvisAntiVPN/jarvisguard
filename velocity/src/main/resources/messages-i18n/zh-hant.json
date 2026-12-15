@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "讀取失敗：目前使用的是先前的設定，而非磁碟上的。請查看主控台並執行 /antivpn reload",
   "cmd.diagAllOk": "一切正常，無需處理。",
   "log.link.notLinked": "Jarvis 尚未連結，因此並未為你提供保護。",
+  "log.link.provisional": "Jarvis 目前以臨時授權保護此伺服器。請將其連結到你的帳號，以持續享有保護。",
   "log.link.open": "開啟此連結，登入或建立帳號後即可完成綁定（無需金鑰）：",
   "log.link.manual": "（手動方式：  /antivpn key <授權碼> ）",
   "log.link.proxy": "此伺服器位於代理之後。建議的做法是將 Jarvis 安裝在代理上（Velocity 或 BungeeCord），並在那裡完成綁定；如果你已經這樣設定，這台伺服器上無需任何操作。",

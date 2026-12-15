@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "na-load nang may mga error: ang ginagamit na mga setting ay ang dati, hindi ang nasa disk. Tingnan ang console at patakbuhin ang /antivpn reload",
   "cmd.diagAllOk": "Gumagana ang lahat. Walang kailangang gawin.",
   "log.link.notLinked": "Hindi pa naka-link ang Jarvis, kaya HINDI ka pa nito pinoprotektahan.",
+  "log.link.provisional": "Sa ngayon, pinoprotektahan ng Jarvis ang server na ito gamit ang pansamantalang lisensya. I-link ito sa iyong account para manatili ang proteksyon.",
   "log.link.open": "Buksan ang link na ito at mag-log in, o gumawa ng account, para i-link ito (hindi kailangang ilagay ang lisensya):",
   "log.link.manual": "(manual na alternatibo:  /antivpn key <lisensya> )",
   "log.link.proxy": "Nasa likod ng proxy ang server na ito. Ang inirerekomendang setup ay ang Jarvis sa proxy (Velocity o BungeeCord), naka-link doon; kung ganoon na ang setup mo, wala nang kailangang gawin sa server na ito.",

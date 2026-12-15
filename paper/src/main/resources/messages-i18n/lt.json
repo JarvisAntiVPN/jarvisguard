@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "nepavyko perskaityti: galioja ankstesni nustatymai, ne tie, kurie diske. Patikrink konsolę ir paleisk /antivpn reload",
   "cmd.diagAllOk": "Viskas veikia. Nieko daryti nereikia.",
   "log.link.notLinked": "Jarvis dar nesusietas, todėl jūsų NEAPSAUGO.",
+  "log.link.provisional": "Jarvis kol kas saugo šį serverį naudodamas laikiną licenciją. Susiekite jį su savo paskyra, kad neprarastumėte apsaugos.",
   "log.link.open": "Atidarykite šią nuorodą, prisijunkite arba sukurkite paskyrą, kad susietumėte (be rakto):",
   "log.link.manual": "(rankinis būdas:  /antivpn key <licencija> )",
   "log.link.proxy": "Šis serveris yra už proxy. Rekomenduojama įdiegti Jarvis į proxy (Velocity arba BungeeCord) ir susieti jį ten; jei jau taip turite, šiame serveryje nieko daryti nereikia.",

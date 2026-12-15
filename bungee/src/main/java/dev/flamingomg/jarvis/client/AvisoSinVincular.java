@@ -71,8 +71,19 @@ public final class AvisoSinVincular {
     public record Linea(Tono tono, String texto, String enlace) {}
 
     public static List<Linea> lineas(String localeCliente, Contenido que, String enlaceDelCodigo) {
+        return lineas(localeCliente, que, enlaceDelCodigo, false);
+    }
+
+    public static Linea primeraLinea(String loc, boolean protegeProvisional) {
+        return protegeProvisional
+                ? new Linea(Tono.AMBAR, Messages.get(loc, "log.link.provisional"), null)
+                : new Linea(Tono.ROJO, Messages.get(loc, "log.link.notLinked"), null);
+    }
+
+    public static List<Linea> lineas(String localeCliente, Contenido que, String enlaceDelCodigo,
+                                     boolean protegeProvisional) {
         String loc = idiomaDelCliente(localeCliente);
-        Linea queNoProtege = new Linea(Tono.ROJO, Messages.get(loc, "log.link.notLinked"), null);
+        Linea queNoProtege = primeraLinea(loc, protegeProvisional);
         return switch (que) {
             case CON_ENLACE -> List.of(queNoProtege,
                     new Linea(Tono.AMBAR, Messages.get(loc, "log.link.open"), enlaceDelCodigo),
@@ -138,15 +149,20 @@ public final class AvisoSinVincular {
 
     public static List<Linea> respuestaDeLink(String localeCliente, Vinculacion v, Contenido que, String enlace,
                                               boolean errorDeConfig) {
+        return respuestaDeLink(localeCliente, v, que, enlace, errorDeConfig, false);
+    }
+
+    public static List<Linea> respuestaDeLink(String localeCliente, Vinculacion v, Contenido que, String enlace,
+                                              boolean errorDeConfig, boolean protegeProvisional) {
         String loc = idiomaDelCliente(localeCliente);
         if (v == Vinculacion.VINCULADO) {
             return List.of(new Linea(Tono.AMBAR, Messages.get(loc, "cmd.linkAlready"), null));
         }
         if (v == Vinculacion.PROXY || que == Contenido.NADA) return lineasDetrasDeProxy(localeCliente);
         if (v == Vinculacion.CON_ENLACE && (enlace != null || que == Contenido.SIN_ENLACE)) {
-            return lineas(localeCliente, que, enlace);
+            return lineas(localeCliente, que, enlace, protegeProvisional);
         }
-        Linea queNoProtege = new Linea(Tono.ROJO, Messages.get(loc, "log.link.notLinked"), null);
+        Linea queNoProtege = primeraLinea(loc, protegeProvisional);
         if (v == Vinculacion.PARADA && errorDeConfig) {
             return List.of(queNoProtege, new Linea(Tono.AMBAR,
                     Messages.get(loc, "cmd.diagConfig") + ": " + Messages.get(loc, "cmd.diagConfigStale"), null));

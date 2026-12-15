@@ -223,6 +223,7 @@ public final class AntiVpnCommand implements CommandExecutor, TabCompleter {
                 banCache.size(),
                 config.motivoCargaFallida(),
                 vinculacion.get(),
+                config.claveProvisional(),
                 client.causaDegradado());
 
         sender.sendMessage(PRE + "\u00a7b" + m("cmd.doctorTitle"));

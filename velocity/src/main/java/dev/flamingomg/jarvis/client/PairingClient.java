@@ -37,7 +37,8 @@ public final class PairingClient {
         return ConfigManager.DEFAULT_BACKEND_URL;
     }
 
-    public record Start(String deviceCode, String userCode, String verificationUri, int interval, int expiresIn) {}
+    public record Start(String deviceCode, String userCode, String verificationUri, int interval, int expiresIn,
+                        String licenseKey) {}
 
     static final int VIGENCIA_MIN_SEG = 120;
     static final int VIGENCIA_MAX_SEG = 3600;
@@ -64,10 +65,15 @@ public final class PairingClient {
     static final long JITTER_NANOS = 500_000_000L;
 
     public Start start(String host, String server, String connVer) {
+        return start(host, server, connVer, false);
+    }
+
+    public Start start(String host, String server, String connVer, boolean instant) {
         try {
             Map<String, Object> body = new java.util.LinkedHashMap<>();
             if (host != null) body.put("host", host);
             if (server != null) body.put("server", server);
+            if (instant) body.put("instant", true);
             HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(base() + "/pair/start"))
                     .timeout(Duration.ofSeconds(8))
                     .header("Content-Type", "application/json");
@@ -79,11 +85,18 @@ public final class PairingClient {
             Map<?, ?> m = GSON.fromJson(r.body(), Map.class);
             if (m == null || m.get("deviceCode") == null) return null;
             return new Start(str(m.get("deviceCode")), str(m.get("userCode")), str(m.get("verificationUri")),
-                    num(m.get("interval"), 5), num(m.get("expiresIn"), 600));
+                    num(m.get("interval"), 5), num(m.get("expiresIn"), 600),
+                    instant ? claveProvisional(m.get("licenseKey")) : null);
         } catch (Exception e) {
             logger.debug("pair/start failed: {}", e.getMessage());
             return null;
         }
+    }
+
+    static String claveProvisional(Object v) {
+        if (!(v instanceof String k)) return null;
+        k = k.trim();
+        return k.matches("[0-9A-Fa-f]{32}") ? k.toUpperCase(java.util.Locale.ROOT) : null;
     }
 
     public String[] poll(String deviceCode) {

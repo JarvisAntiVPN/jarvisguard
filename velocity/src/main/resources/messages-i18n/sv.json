@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "kunde inte läsas: de tidigare inställningarna används, inte de på disken. Kolla konsolen och kör /antivpn reload",
   "cmd.diagAllOk": "Allt fungerar. Inget att göra.",
   "log.link.notLinked": "Jarvis är inte länkad ännu och skyddar dig därför INTE.",
+  "log.link.provisional": "Jarvis skyddar den här servern tills vidare med en tillfällig licens. Länka den till ditt konto för att behålla skyddet.",
   "log.link.open": "Öppna den här länken, logga in eller skapa ett konto för att länka (ingen nyckel behövs):",
   "log.link.manual": "(manuellt alternativ:  /antivpn key <licens> )",
   "log.link.proxy": "Den här servern ligger bakom en proxy. Det rekommenderade upplägget är Jarvis på proxyn (Velocity eller BungeeCord), länkad där; om du redan har det så finns det inget att göra på den här servern.",

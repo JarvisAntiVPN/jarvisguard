@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "không đọc được: đang dùng thiết lập trước đó, không phải trên đĩa. Xem console và chạy /antivpn reload",
   "cmd.diagAllOk": "Mọi thứ đang hoạt động. Không cần làm gì.",
   "log.link.notLinked": "Jarvis chưa được liên kết nên CHƯA bảo vệ bạn.",
+  "log.link.provisional": "Hiện tại Jarvis đang bảo vệ máy chủ này bằng giấy phép tạm thời. Hãy liên kết với tài khoản của bạn để giữ được sự bảo vệ.",
   "log.link.open": "Mở đường dẫn này và đăng nhập, hoặc tạo tài khoản, để liên kết (không cần khóa):",
   "log.link.manual": "(cách thủ công:  /antivpn key <giấy phép> )",
   "log.link.proxy": "Máy chủ này nằm sau một proxy. Cách được khuyến nghị là cài Jarvis trên proxy (Velocity hoặc BungeeCord) và liên kết ở đó; nếu bạn đã làm như vậy thì không cần làm gì trên máy chủ này.",

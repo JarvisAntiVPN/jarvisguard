@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "読み込めませんでした: ディスク上ではなく以前の設定が使われています。コンソールを確認して /antivpn reload を実行してください",
   "cmd.diagAllOk": "すべて正常です。対応は不要です。",
   "log.link.notLinked": "Jarvis はまだ連携されていないため、保護されていません。",
+  "log.link.provisional": "Jarvis は現在、一時的なライセンスでこのサーバーを保護しています。保護を維持するには、アカウントと連携してください。",
   "log.link.open": "このリンクを開き、ログインするかアカウントを作成すると連携できます（キー入力なし）:",
   "log.link.manual": "（手動の場合:  /antivpn key <ライセンス> ）",
   "log.link.proxy": "このサーバーはプロキシの背後にあります。推奨は、Jarvis をプロキシ（Velocity または BungeeCord）に導入し、そちらで連携する構成です。すでにそうなっている場合、このサーバーで行うことはありません。",

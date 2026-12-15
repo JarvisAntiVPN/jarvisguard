@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "ielādēts ar kļūdām: tiek izmantoti iepriekšējie iestatījumi, nevis tie, kas ir diskā. Pārbaudiet konsoli un izpildiet /antivpn reload",
   "cmd.diagAllOk": "Viss darbojas. Nekas nav jādara.",
   "log.link.notLinked": "Jarvis vēl nav piesaistīts, tāpēc tas jūs NEAIZSARGĀ.",
+  "log.link.provisional": "Jarvis pagaidām aizsargā šo serveri ar pagaidu licenci. Piesaistiet to savam kontam, lai nezaudētu aizsardzību.",
   "log.link.open": "Atveriet šo saiti, piesakieties vai izveidojiet kontu, lai piesaistītu šo serveri (bez atslēgas):",
   "log.link.manual": "(manuāla alternatīva:  /antivpn key <licence> )",
   "log.link.proxy": "Šis serveris atrodas aiz starpniekservera. Ieteicams Jarvis uzstādīt starpniekserverī (Velocity vai BungeeCord) un piesaistīt to tur; ja jums jau tā ir, šajā serverī nekas nav jādara.",

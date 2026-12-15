@@ -20,9 +20,11 @@ The connector links your server to the Jarvis Guard service, which makes the ant
 ## Setup
 
 1. Download the official connector for your platform from https://jarvisguard.com.
-2. Place the jar in your `plugins` folder and start the server.
-3. The console shows a link to connect the server. Open it, sign in (or create your
-   free account) and confirm: no key to paste. `/antivpn link` shows the link again.
+2. Place the jar in your `plugins` folder and start the server. From that first start
+   the server is protected with a temporary license, no account needed.
+3. To keep the protection, link the server: the console shows a link. Open it, sign in
+   (or create your free account) and confirm: no key to paste, no restart.
+   `/antivpn link` shows the link again.
 4. Or, if you already have your license key, run `/antivpn key <your-key>`.
 
 ## Why this code is public

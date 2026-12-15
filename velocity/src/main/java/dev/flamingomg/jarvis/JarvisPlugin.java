@@ -34,7 +34,7 @@ import java.nio.file.Path;
 )
 public final class JarvisPlugin {
 
-    public static final String VERSION = "0.5.28";
+    public static final String VERSION = "0.5.29";
 
     private static final int BSTATS_PLUGIN_ID = 31671;
 
@@ -65,6 +65,7 @@ public final class JarvisPlugin {
     private long pairPollIntervalNanos = dev.flamingomg.jarvis.client.PairingClient.intervaloPollNanos(0);
     private int  pairStartFails = 0;
     private boolean pairWarned = false;
+    private volatile boolean provisionalRecibida = false;
 
     @Inject
     public JarvisPlugin(ProxyServer proxy, Logger logger, @DataDirectory Path dataDirectory,
@@ -119,7 +120,7 @@ public final class JarvisPlugin {
 
         this.pairing = new dev.flamingomg.jarvis.client.PairingClient(config, logger);
         logger.info("Jarvis v{} loaded.", VERSION);
-        switch (ConfigManager.arranque(configCargada, isBlank(config.getString("backend.license-key", "")))) {
+        switch (ConfigManager.arranque(configCargada, !claveDefinitiva())) {
             case VINCULAR -> { avisoClaveMalFormada(); startPairingFlow(); }
             case CONFIG_ILEGIBLE -> avisoConfigIlegible();
             case PROTEGER -> { }
@@ -166,7 +167,9 @@ public final class JarvisPlugin {
 
     private boolean pedirCodigo() {
         String server = "Velocity " + proxy.getVersion().getVersion();
-        dev.flamingomg.jarvis.client.PairingClient.Start s = pairing.start(null, server, VERSION);
+        boolean sinClave = isBlank(config.getString("backend.license-key", ""))
+                && config.estadoClave() != ConfigManager.EstadoClave.MAL_FORMADA && !provisionalRecibida;
+        dev.flamingomg.jarvis.client.PairingClient.Start s = pairing.start(null, server, VERSION, sinClave);
         if (s == null || s.verificationUri() == null) {
             if (System.currentTimeMillis() > pairExpiresAt) {
                 pairAnteriores.guardar(pairDeviceCode, pairExpiresAt, System.currentTimeMillis());
@@ -191,12 +194,34 @@ public final class JarvisPlugin {
         pairPollIntervalNanos = dev.flamingomg.jarvis.client.PairingClient.intervaloPollNanos(s.interval());
         pairNextPollAt = System.nanoTime();
         pairVerificationUri = s.verificationUri();
+        if (sinClave && s.licenseKey() != null) {
+            provisionalRecibida = true;
+            aplicarClaveProvisional(s.licenseKey());
+        }
         return true;
+    }
+
+    private void aplicarClaveProvisional(String key) {
+        if (!isBlank(config.getString("backend.license-key", ""))) return;
+        if (!config.apuntarClaveProvisional(key)) return;
+        if (!config.setKey(key)) { config.olvidarClaveProvisional(); return; }
+        proxy.getScheduler().buildTask(this, () -> {
+            if (jarvisClient.ensureReady()) jarvisClient.fetchAndSyncBans(banCache);
+            syncClient.reconnectIfKeyChanged();
+        }).schedule();
+    }
+
+    private boolean claveDefinitiva() {
+        return !isBlank(config.getString("backend.license-key", "")) && !config.claveProvisional();
+    }
+
+    private boolean protegeProvisional() {
+        return config != null && config.claveProvisional() && jarvisClient != null && !jarvisClient.keyRejected();
     }
 
     private dev.flamingomg.jarvis.client.AvisoSinVincular.Vinculacion vinculacionAhora() {
         return dev.flamingomg.jarvis.client.AvisoSinVincular.vinculacion(
-                !isBlank(config.getString("backend.license-key", "")), pairTask != null,
+                claveDefinitiva(), pairTask != null,
                 pairStartFails == 0 || (pairDeviceCode != null && pairExpiresAt - System.currentTimeMillis()
                         >= dev.flamingomg.jarvis.client.AvisoSinVincular.MARGEN_MIN_MS));
     }
@@ -206,7 +231,7 @@ public final class JarvisPlugin {
         boolean turno = dev.flamingomg.jarvis.client.AvisoSinVincular.esperarTurno(
                 pairTickEnCurso, dev.flamingomg.jarvis.client.AvisoSinVincular.ESPERA_TURNO_MS);
         try {
-            boolean clave = !isBlank(config.getString("backend.license-key", ""));
+            boolean clave = claveDefinitiva();
             dev.flamingomg.jarvis.client.AvisoSinVincular.Contenido que = quien != null
                     ? dev.flamingomg.jarvis.client.AvisoSinVincular.queEnsenar(quien.isOnlineMode(), false)
                     : consola ? dev.flamingomg.jarvis.client.AvisoSinVincular.Contenido.CON_ENLACE
@@ -235,7 +260,7 @@ public final class JarvisPlugin {
                             : pairLocale != null ? pairLocale : dev.flamingomg.jarvis.i18n.Messages.localeDeLaMaquina())
                     : (idiomaDelCliente != null ? idiomaDelCliente : pairLocale);
             return dev.flamingomg.jarvis.client.AvisoSinVincular.respuestaDeLink(loc, v, que, hay ? enlace : null,
-                    config.motivoCargaFallida() != null);
+                    config.motivoCargaFallida() != null, protegeProvisional());
         } finally {
             if (turno) pairTickEnCurso.set(false);
         }
@@ -290,7 +315,7 @@ public final class JarvisPlugin {
         java.util.Locale idioma = p.getEffectiveLocale();
         java.util.List<dev.flamingomg.jarvis.client.AvisoSinVincular.Linea> l =
                 dev.flamingomg.jarvis.client.AvisoSinVincular.lineas(
-                        idioma != null ? idioma.toLanguageTag() : pairLocale, que, enlace);
+                        idioma != null ? idioma.toLanguageTag() : pairLocale, que, enlace, protegeProvisional());
         net.kyori.adventure.text.Component pre = net.kyori.adventure.text.Component.text("[Jarvis] ",
                 net.kyori.adventure.text.format.NamedTextColor.AQUA, net.kyori.adventure.text.format.TextDecoration.BOLD);
         for (dev.flamingomg.jarvis.client.AvisoSinVincular.Linea x : l) {
@@ -321,7 +346,7 @@ public final class JarvisPlugin {
         String loc = pairLocale != null ? pairLocale : dev.flamingomg.jarvis.i18n.Messages.localeDeLaMaquina();
         logger.warn("");
         logger.warn("==================== JARVIS · LINK PROXY ====================");
-        logger.warn("  {}", dev.flamingomg.jarvis.i18n.Messages.get(loc, "log.link.notLinked"));
+        logger.warn("  {}", dev.flamingomg.jarvis.client.AvisoSinVincular.primeraLinea(loc, protegeProvisional()).texto());
         logger.warn("  {}", dev.flamingomg.jarvis.i18n.Messages.get(loc, "log.link.open"));
         logger.warn("");
         logger.warn("    {}", pairVerificationUri);
@@ -357,7 +382,7 @@ public final class JarvisPlugin {
 
     private void pairTickBody() {
 
-        if (!isBlank(config.getString("backend.license-key", ""))) { stopPairing(); return; }
+        if (claveDefinitiva()) { stopPairing(); return; }
 
         String aprobada = pairAnteriores.sondear(pairing::poll, System.currentTimeMillis(), System.nanoTime(),
                 pairPollIntervalNanos);
@@ -385,9 +410,17 @@ public final class JarvisPlugin {
     }
 
     private boolean applyPairedKey(String key) {
+        boolean eraProvisional = config.claveProvisional();
+        String claveAntes = config.getString("backend.license-key", "");
         if (!config.setKey(key)) { logger.warn("Couldn't save the linked key."); return false; }
+        config.olvidarClaveProvisional();
+        if (eraProvisional) {
+            jarvisClient.claveRecargada(claveAntes);
+            jarvisClient.cache().invalidateAll();
+        }
         proxy.getScheduler().buildTask(this, () -> {
             boolean ok = jarvisClient.ensureReady();
+            if (eraProvisional) syncClient.reconnectIfKeyChanged();
             if (ok) {
                 jarvisClient.fetchAndSyncBans(banCache);
                 logger.info("================================================================");

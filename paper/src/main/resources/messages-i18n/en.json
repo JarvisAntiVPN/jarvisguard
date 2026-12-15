@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "loaded with errors: the settings in use are the previous ones, not the ones on disk. Check the console and run /antivpn reload",
   "cmd.diagAllOk": "Everything is working. Nothing to do.",
   "log.link.notLinked": "Jarvis isn't linked yet, so it is NOT protecting you.",
+  "log.link.provisional": "Jarvis is protecting this server for now with a temporary license. Link it to your account to keep the protection.",
   "log.link.open": "Open this link and sign in, or create your account, to bind it (no key needed):",
   "log.link.manual": "(manual alternative:  /antivpn key <license> )",
   "log.link.proxy": "This server is behind a proxy. The recommended setup is Jarvis on the proxy (Velocity or BungeeCord), linked there; if you already have that, there is nothing to do on this server.",

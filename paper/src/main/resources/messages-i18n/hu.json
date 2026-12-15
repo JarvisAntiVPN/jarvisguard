@@ -80,6 +80,7 @@
   "cmd.diagConfigStale": "nem sikerült beolvasni: a korábbi beállítások vannak érvényben, nem a lemezen lévők. Nézd meg a konzolt és futtasd: /antivpn reload",
   "cmd.diagAllOk": "Minden működik. Nincs teendő.",
   "log.link.notLinked": "A Jarvis még nincs összekapcsolva, ezért NEM véd.",
+  "log.link.provisional": "A Jarvis egyelőre ideiglenes licenccel védi ezt a szervert. Kapcsold össze a fiókoddal, hogy megmaradjon a védelem.",
   "log.link.open": "Az összekapcsoláshoz nyisd meg ezt a linket, és jelentkezz be, vagy hozz létre fiókot (nem kell kulcs):",
   "log.link.manual": "(kézi megoldás:  /antivpn key <licenc> )",
   "log.link.proxy": "Ez a szerver proxy mögött van. Az ajánlott megoldás az, hogy a Jarvis a proxyn fusson (Velocity vagy BungeeCord), és ott legyen összekapcsolva; ha nálad már így van, ezen a szerveren nincs teendő.",

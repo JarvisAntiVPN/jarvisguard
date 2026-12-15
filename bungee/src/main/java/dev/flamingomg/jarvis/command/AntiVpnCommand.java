@@ -211,6 +211,7 @@ public final class AntiVpnCommand extends Command implements TabExecutor {
                 banCache.size(),
                 config.motivoCargaFallida(),
                 vinculacion.get(),
+                config.claveProvisional(),
                 client.causaDegradado());
 
         send(sender, pre().append(Component.text(m("cmd.doctorTitle"), NamedTextColor.AQUA)));

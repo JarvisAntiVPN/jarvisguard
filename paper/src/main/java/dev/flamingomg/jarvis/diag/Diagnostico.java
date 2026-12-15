@@ -18,7 +18,16 @@ public final class Diagnostico {
                         boolean claveConfigurada,
                         long desfaseRelojMs, boolean canalVivo, int ultimoRechazoSse,
                         String ipPrivadaVista, boolean ipsVistas, long bansLocales,
-                        String errorDeConfig, AvisoSinVincular.Vinculacion vinculacion, ProtectionState.Causa causa) {
+                        String errorDeConfig, AvisoSinVincular.Vinculacion vinculacion, boolean provisional,
+                        ProtectionState.Causa causa) {
+
+        public Datos(ProtectionState estado, boolean claveRechazada, boolean vinculado, boolean claveConfigurada,
+                     long desfaseRelojMs, boolean canalVivo, int ultimoRechazoSse, String ipPrivadaVista,
+                     boolean ipsVistas, long bansLocales, String errorDeConfig,
+                     AvisoSinVincular.Vinculacion vinculacion, ProtectionState.Causa causa) {
+            this(estado, claveRechazada, vinculado, claveConfigurada, desfaseRelojMs, canalVivo, ultimoRechazoSse,
+                    ipPrivadaVista, ipsVistas, bansLocales, errorDeConfig, vinculacion, false, causa);
+        }
 
         public Datos(ProtectionState estado, boolean claveRechazada, boolean vinculado, boolean claveConfigurada,
                      long desfaseRelojMs, boolean canalVivo, int ultimoRechazoSse, String ipPrivadaVista,
@@ -79,6 +88,7 @@ public final class Diagnostico {
             }
             return new Linea(Nivel.FALLO, "cmd.diagLicense", "cmd.diagNotLinked", null);
         }
+        if (d.provisional()) return new Linea(Nivel.AVISO, "cmd.diagLicense", "log.link.provisional", null);
         return new Linea(Nivel.OK, "cmd.diagLicense", null, null);
     }
 
